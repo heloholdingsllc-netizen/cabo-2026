@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabo 2026 · The Trip</title>
+<!--
+  ============================================================
+  PHOTOS — already wired to the "Photos" folder next to this file:
+    villa-02.jpeg  (villa, gallery)
+    villa-07.jpeg  (villa, Sunday/Monday)
+    agua.webp  (Agua)
+    acre.jpg (Acre)
+    Photos/Vida Loca.avif                   (the boat)
+    Photos/Puerto los Cabos Marina.webp     (marina + hero background)
+  To swap any photo, replace the file or edit its <img src> below.
+  Any missing file falls back to an elegant placeholder automatically.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean:#0c3f49; --teal:#1c7c84; --aqua:#48a9ac; --foam:#cfe9e6;
+    --sand:#f4ead7; --coral:#e98a63; --gold:#d8a341; --ink:#1b2a2f;
+    --cream:#fbf7ef; --muted:#6f8488; --line:#e3e7e3;
+    --shadow:0 18px 45px rgba(12,63,73,.16);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; font-family:var(--sans); color:var(--ink); background:var(--cream); line-height:1.6;}
+  h1,h2,h3,.serif{font-family:var(--serif);}
+  a{color:var(--teal); text-decoration:none;}
+  img{display:block; max-width:100%;}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed; top:0; left:0; right:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px; transition:.35s; color:#fff;}
+  nav.scrolled{background:rgba(11,52,60,.92); backdrop-filter:blur(10px); box-shadow:0 4px 20px rgba(0,0,0,.18); padding:10px 30px;}
+  nav .brand{font-family:var(--serif); font-weight:700; font-size:20px; letter-spacing:.5px;}
+  nav .brand small{font-family:var(--sans); font-weight:500; font-size:11px; opacity:.8; letter-spacing:.25em; display:block; margin-top:-4px;}
+  nav .links{display:flex; gap:26px; align-items:center;}
+  nav .links a{color:#fff; font-size:13.5px; font-weight:500; letter-spacing:.04em; opacity:.9; position:relative;}
+  nav .links a:hover{opacity:1;}
+  nav .links a::after{content:""; position:absolute; left:0; bottom:-5px; width:0; height:2px; background:var(--gold); transition:.3s;}
+  nav .links a:hover::after{width:100%;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:0;}
+  .burger span{width:24px; height:2px; background:#fff; border-radius:2px;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+        text-align:center; color:#fff; overflow:hidden;
+        background:linear-gradient(180deg,#0a3742 0%,#11616c 42%,#3f9aa0 70%,#e9a266 100%);}
+  .hero .photo-bg{position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transition:opacity .8s;}
+  .hero .scrim{position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,42,50,.55),rgba(8,42,50,.25) 45%,rgba(233,138,99,.45));}
+  .sun{position:absolute; top:16%; left:50%; transform:translateX(-50%); width:160px; height:160px; border-radius:50%;
+       background:radial-gradient(circle,#ffe9c2 0%,#ffce85 55%,rgba(255,206,133,0) 72%); filter:blur(2px); animation:glow 6s ease-in-out infinite;}
+  @keyframes glow{0%,100%{opacity:.85; transform:translateX(-50%) scale(1);}50%{opacity:1; transform:translateX(-50%) scale(1.06);}}
+  .waves{position:absolute; bottom:-2px; left:0; width:100%; line-height:0;}
+  .hero-inner{position:relative; z-index:2; padding:0 24px; animation:rise 1s ease both;}
+  @keyframes rise{from{opacity:0; transform:translateY(24px);}to{opacity:1; transform:none;}}
+  .hero .kick{letter-spacing:.42em; text-transform:uppercase; font-size:13px; opacity:.9; margin-bottom:14px;}
+  .hero h1{font-size:clamp(54px,12vw,128px); margin:0; font-weight:600; line-height:.95; text-shadow:0 8px 30px rgba(0,0,0,.25);}
+  .hero .sub{font-family:var(--serif); font-style:italic; font-size:clamp(18px,3vw,26px); margin:10px 0 4px; opacity:.95;}
+  .hero .where{font-size:14px; letter-spacing:.12em; text-transform:uppercase; opacity:.85;}
+  /* countdown */
+  .count{display:flex; gap:14px; justify-content:center; margin:30px 0 14px;}
+  .count .u{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); backdrop-filter:blur(6px);
+            border-radius:14px; padding:12px 16px; min-width:74px;}
+  .count .n{font-family:var(--serif); font-size:30px; font-weight:600; line-height:1;}
+  .count .l{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; opacity:.8; margin-top:5px;}
+  .scrolldown{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); z-index:2; color:#fff; opacity:.85; font-size:12px; letter-spacing:.2em; text-transform:uppercase;}
+  .scrolldown .arrow{display:block; margin:8px auto 0; width:18px; height:18px; border-right:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(45deg); animation:bob 1.8s infinite;}
+  @keyframes bob{0%,100%{transform:rotate(45deg) translate(0,0);}50%{transform:rotate(45deg) translate(5px,5px);}}
+
+  /* ---------- LAYOUT ---------- */
+  section{padding:78px 24px;}
+  .container{max-width:1080px; margin:0 auto;}
+  .eyebrow{color:var(--teal); letter-spacing:.28em; text-transform:uppercase; font-size:12.5px; font-weight:700; margin-bottom:10px;}
+  .h-sec{font-size:clamp(30px,5vw,46px); margin:0 0 14px; color:var(--ocean); font-weight:600; line-height:1.05;}
+  .intro{color:var(--muted); max-width:640px; font-size:16px;}
+  .reveal{opacity:0; transform:translateY(26px); transition:.7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1; transform:none;}
+
+  .alt{background:linear-gradient(180deg,#0c3f49,#12525c); color:#eafaf8;}
+  .alt .h-sec{color:#fff;} .alt .eyebrow{color:var(--gold);} .alt .intro{color:#bfe0dd;}
+
+  /* ---------- PHOTO FRAME (auto-upgrades) ---------- */
+  .ph{position:relative; border-radius:16px; overflow:hidden; background:
+        linear-gradient(135deg,#16606b,#43a0a4); box-shadow:var(--shadow);}
+  .ph img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
+  .ph .label{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:flex-end; padding:16px 18px;
+             background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(8,40,46,.62)); color:#fff; z-index:2;}
+  .ph .label .t{font-family:var(--serif); font-size:20px; font-weight:600;}
+  .ph .label .s{font-size:12.5px; opacity:.88;}
+  .ph.noimg .ghost{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1; color:rgba(255,255,255,.55);}
+  .ph.noimg .ghost svg{width:46px; height:46px;}
+  .ph .pin{position:absolute; top:12px; right:12px; z-index:3; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase;
+           background:rgba(255,255,255,.9); color:var(--teal); font-weight:700; padding:3px 9px; border-radius:20px;}
+  .ph .ghost,.ph .pin{display:none;}
+  .ph.noimg .ghost{display:flex;}
+  .ph.noimg .pin{display:inline-block;}
+
+  /* ---------- OVERVIEW ---------- */
+  .facts{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:34px;}
+  .fact{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 6px 18px rgba(12,63,73,.06);}
+  .fact .n{font-family:var(--serif); font-size:30px; color:var(--coral); font-weight:600; line-height:1;}
+  .fact .l{font-size:13px; color:var(--muted); margin-top:6px;}
+  .snapgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px;}
+  .snapgrid .s{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px;}
+  .snapgrid .s .k{font-size:11.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); font-weight:700;}
+  .snapgrid .s .v{font-size:14.5px; margin-top:3px;}
+
+  /* ---------- DAYS (accordion) ---------- */
+  .days{display:flex; flex-direction:column; gap:14px; margin-top:34px;}
+  .dcard{background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 8px 22px rgba(12,63,73,.07); transition:.3s;}
+  .dcard.open{box-shadow:var(--shadow);}
+  .dhead{display:flex; align-items:center; gap:18px; padding:20px 24px; cursor:pointer; user-select:none;}
+  .dhead .num{flex:0 0 58px; height:58px; border-radius:14px; background:linear-gradient(135deg,var(--teal),var(--aqua)); color:#fff;
+              display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;}
+  .dhead .num .d{font-family:var(--serif); font-size:22px; font-weight:700;}
+  .dhead .num .m{font-size:10px; letter-spacing:.12em; text-transform:uppercase; opacity:.9; margin-top:2px;}
+  .dhead .ttl{flex:1;}
+  .dhead .ttl .dn{font-family:var(--serif); font-size:21px; color:var(--ocean); font-weight:600;}
+  .dhead .ttl .tease{font-size:13.5px; color:var(--muted);}
+  .dhead .tag2{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:3px 10px; border-radius:20px;}
+  .t-arr{background:#e7f0f1; color:var(--teal);} .t-out{background:#fbe7d8; color:#b5612f;}
+  .t-fish{background:#dcebf6; color:#2a5a82;} .t-chef{background:#e3eede; color:#46703f;} .t-tbd{background:#eee; color:#777;}
+  .dhead .chev{flex:0 0 22px; transition:.35s; color:var(--muted);}
+  .dcard.open .chev{transform:rotate(180deg);}
+  .dbody{max-height:0; overflow:hidden; transition:max-height .45s ease;}
+  .dinner{padding:4px 24px 24px;}
+  .dgrid{display:grid; grid-template-columns:1.3fr 1fr; gap:22px; align-items:start;}
+  .tl{position:relative; padding-left:8px;}
+  .tl .row{display:flex; gap:14px; padding:8px 0; border-bottom:1px dashed var(--line);}
+  .tl .row:last-child{border-bottom:0;}
+  .tl .time{flex:0 0 92px; color:var(--teal); font-weight:700; font-size:12.5px; padding-top:1px;}
+  .tl .what{flex:1; font-size:14.5px;}
+  .tl .what b{color:var(--ocean);}
+  .dphoto{height:230px;}
+
+  /* ---------- SPOTS GALLERY ---------- */
+  .gal{display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:200px; gap:16px; margin-top:34px;}
+  .gal .ph{grid-column:span 2;}
+  .gal .big{grid-column:span 3; grid-row:span 2;}
+  .gal .wide{grid-column:span 4;}
+  .spotcard{margin-top:40px; display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .spot{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:20px 22px;}
+  .alt .spot .nm{font-family:var(--serif); font-size:20px; color:#fff; font-weight:600;}
+  .alt .spot .meta{font-size:12.5px; color:var(--gold); letter-spacing:.04em; margin:2px 0 8px;}
+  .alt .spot p{font-size:14px; color:#cfe7e4; margin:0 0 10px;}
+  .alt .spot a{color:#ffe; border-bottom:1px solid rgba(255,255,255,.4); padding-bottom:1px; font-size:13px;}
+
+  /* ---------- FISHING ---------- */
+  .fish-wrap{display:grid; grid-template-columns:1.1fr 1fr; gap:30px; align-items:center;}
+  .fish-photo{height:380px;}
+  .specs{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;}
+  .spec{background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 15px;}
+  .spec .k{font-size:11px; text-transform:uppercase; letter-spacing:.07em; font-weight:700; color:var(--teal);}
+  .spec .v{font-size:13.5px; margin-top:3px;}
+  .spec.inc .k{color:#46703f;} .spec.exc .k{color:#b5612f;}
+
+  /* ---------- CREW ---------- */
+  .crew{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:34px;}
+  .person{position:relative; text-align:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 14px 20px; box-shadow:0 6px 16px rgba(12,63,73,.06);}
+  .person .av{position:relative; overflow:hidden; width:76px; height:76px; margin:0 auto 12px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+              font-family:var(--serif); font-weight:700; font-size:25px; color:#fff; background:linear-gradient(135deg,var(--teal),var(--aqua));}
+  .person .av img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:.4s;}
+  .person .av img.on{opacity:1;}
+  .person .nm{font-weight:600; font-size:15.5px; color:var(--ocean);}
+  .person .role{display:inline-block; margin-top:5px; font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--teal);}
+  .person .bio{font-size:12px; color:var(--muted); margin-top:9px; line-height:1.45;}
+  .person .aka{font-family:var(--serif); font-style:italic; font-size:11.5px; color:var(--coral); margin-top:1px;}
+  .person.host .av{background:linear-gradient(135deg,var(--coral),var(--gold));}
+  .person.host .role{color:var(--coral);}
+  .bday{position:absolute; top:-9px; right:14px; background:linear-gradient(135deg,var(--gold),var(--coral)); color:#fff; font-size:9px; font-weight:700;
+        letter-spacing:.06em; padding:4px 9px; border-radius:20px; text-transform:uppercase; box-shadow:0 5px 12px rgba(217,124,79,.45);}
+
+  /* ---------- PLAN (tabs: shopping + contacts) ---------- */
+  .tabs{display:flex; gap:10px; margin:30px 0 22px; flex-wrap:wrap;}
+  .tabs button{font-family:var(--sans); font-size:13.5px; font-weight:600; padding:10px 18px; border-radius:30px; border:1px solid var(--line);
+               background:#fff; color:var(--ink); cursor:pointer; transition:.2s;}
+  .tabs button.active{background:var(--ocean); color:#fff; border-color:var(--ocean);}
+  .pane{display:none;} .pane.show{display:block; animation:rise .5s ease both;}
+  .shopwrap{display:grid; grid-template-columns:repeat(3,1fr); gap:8px 26px;}
+  .cat h5{margin:8px 0 4px; color:var(--ocean); font-size:14.5px; border-bottom:2px solid var(--gold); padding-bottom:3px; display:inline-block; font-weight:600;}
+  .cat ul{list-style:none; padding:0; margin:4px 0;}
+  .cat li{position:relative; padding-left:24px; margin:5px 0; font-size:13.5px;}
+  .cat li::before{content:""; position:absolute; left:0; top:3px; width:13px; height:13px; border:1.6px solid var(--aqua); border-radius:3px;}
+  .gf,.bt{display:inline-block; font-size:9.5px; font-weight:700; border-radius:3px; padding:0 5px; margin-left:5px; vertical-align:middle; text-transform:uppercase; letter-spacing:.03em;}
+  .gf{background:#e3eede; color:#46703f;} .bt{background:#dcebf6; color:#2a5a82;}
+  .boatbox{background:#eef7f8; border:1px solid #cfe6e8; border-left:4px solid var(--aqua); border-radius:14px; padding:18px 22px; margin-bottom:22px;}
+  .boatbox h4{margin:0 0 4px; color:var(--ocean); font-family:var(--serif); font-size:18px;}
+  .contacts{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+  .contact{background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 18px;}
+  .contact .who{font-weight:700; color:var(--ocean);}
+  .contact .det{font-size:13px; color:var(--muted);}
+  .note-strip{margin-top:22px; background:var(--sand); border-radius:14px; padding:16px 20px; font-size:14px;}
+  .note-strip b{color:var(--ocean);}
+
+  footer{background:#08313a; color:#9fc4c2; text-align:center; padding:42px 24px;}
+  footer .big{font-family:var(--serif); font-size:34px; color:#fff; font-weight:600;}
+  footer .sm{font-size:12.5px; margin-top:8px; letter-spacing:.05em;}
+
+  @media (max-width:860px){
+    nav .links{position:fixed; inset:0 0 auto auto; top:0; height:100vh; width:260px; flex-direction:column; align-items:flex-start;
+               background:rgba(9,46,53,.98); padding:84px 30px; gap:22px; transform:translateX(100%); transition:.35s;}
+    nav .links.open{transform:none;}
+    .burger{display:flex; z-index:60;}
+    .facts{grid-template-columns:repeat(2,1fr);} .snapgrid{grid-template-columns:1fr 1fr;}
+    .dgrid,.fish-wrap,.spotcard,.contacts{grid-template-columns:1fr;}
+    .gal{grid-template-columns:1fr 1fr; grid-auto-rows:170px;} .gal .big{grid-column:span 2; grid-row:span 1;}
+    .gal .wide{grid-column:span 2;}
+    .crew{grid-template-columns:1fr 1fr;} .shopwrap{grid-template-columns:1fr;}
+  }
+</style>
+<script>
+  // Photo frames: show real image when it loads, fall back to placeholder when missing.
+  function imgOk(i){var p=i.closest('.ph'); if(p) p.classList.remove('noimg');}
+  function imgFail(i){var p=i.closest('.ph'); if(p) p.classList.add('noimg'); i.style.display='none';}
+  // Crew avatars: try a few extensions for "Photos/FirstName.*", else keep initials.
+  var EXTS=['jpg','jpeg','png','webp','avif','JPG','PNG','jpeg'];
+  function tryNext(img){var i=(+(img.dataset.i||0))+1; if(i<EXTS.length){img.dataset.i=i; img.src=img.dataset.base+'.'+EXTS[i];} else { img.remove(); }}
+</script>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="brand">Cabo 2026<small>JULY 9–13</small></div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="links" id="links">
+    <a href="#overview">Overview</a>
+    <a href="#days">The Days</a>
+    <a href="#spots">Stays &amp; Spots</a>
+    <a href="#fishing">Fishing</a>
+    <a href="#crew">The Crew</a>
+    <a href="#plan">Plan</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="photo-bg" id="heroBg"></div>
+  <div class="sun"></div>
+  <div class="scrim"></div>
+  <div class="hero-inner">
+    <div class="kick">Villa Las Brisas · Palmilla · Los Cabos</div>
+    <h1>Cabo&nbsp;2026</h1>
+    <div class="sub">Four days of sun, sea &amp; seven good friends</div>
+    <div class="where">July 9 – 13, 2026 · Baja California Sur, Mexico</div>
+    <div class="count" id="count" aria-label="Countdown">
+      <div class="u"><div class="n" id="cd">--</div><div class="l">Days</div></div>
+      <div class="u"><div class="n" id="ch">--</div><div class="l">Hours</div></div>
+      <div class="u"><div class="n" id="cm">--</div><div class="l">Min</div></div>
+      <div class="u"><div class="n" id="cs">--</div><div class="l">Sec</div></div>
+    </div>
+  </div>
+  <div class="waves">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" width="100%" height="90">
+      <path fill="#fbf7ef" d="M0,64 C240,120 480,16 720,40 C960,64 1200,120 1440,72 L1440,120 L0,120 Z"></path>
+    </svg>
+  </div>
+  <a href="#overview" class="scrolldown">Scroll<span class="arrow"></span></a>
+</header>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">The Overview</div>
+      <h2 class="h-sec">A villa on the bay,<br>and a week to ourselves.</h2>
+      <p class="intro">Seven of us, a five-bedroom villa behind the gates of Caleta Palmilla, a private chef on call, one very early fishing charter, and sunset dinners up and down the coast. Here's the whole plan.</p>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><div class="n">7</div><div class="l">Friends along for the ride</div></div>
+      <div class="fact"><div class="n">4</div><div class="l">Nights at Villa Las Brisas</div></div>
+      <div class="fact"><div class="n">1</div><div class="l">Full-day fishing charter</div></div>
+      <div class="fact"><div class="n">5</div><div class="l">Chef meals at the villa</div></div>
+    </div>
+    <div class="snapgrid reveal">
+      <div class="s"><div class="k">Property</div><div class="v">Villa Las Brisas — 5-bed, gated · Palmilla Caleta #48</div></div>
+      <div class="s"><div class="k">Check-in / out</div><div class="v">1:00 PM Thu Jul 9 · 11:00 AM Mon Jul 13</div></div>
+      <div class="s"><div class="k">Host / Contact</div><div class="v">Kimmie Ellis · (817) 908-8210</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DAYS -->
+<section id="days" style="background:linear-gradient(180deg,#fbf7ef,#f1ece0);">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Day by Day</div>
+      <h2 class="h-sec">Tap a day to open it up.</h2>
+      <p class="intro">Arrivals stagger in Thursday morning; everyone flies home together-ish on Monday. In between: chef breakfasts, a fishing run, and dinners out at some of the best tables on the cape.</p>
+    </div>
+    <div class="days reveal">
+
+      <div class="dcard">
+        <div class="dhead">
+          <div class="num"><div class="d">9</div><div class="m">Thu</div></div>
+          <div class="ttl"><div class="dn">Thursday — Arrival</div><div class="tease">Land, groceries &amp; lunch at Crème, then Agua at sunset</div></div>
+          <span class="tag2 t-arr">Arrival</span>
+          <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="dbody"><div class="dinner"><div class="dgrid">
+          <div class="tl">
+            <div class="row"><div class="time">10:30–11:40</div><div class="what">Flights land at SJD — Shea 10:30 · Pastuseks 10:59 · Ellises &amp; Scotts 11:40</div></div>
+            <div class="row"><div class="time">Midday</div><div class="what">Grocery run, then <b>lunch at Crème</b> before heading to the villa</div></div>
+            <div class="row"><div class="time">1:00 PM+</div><div class="what">Villa check-in (early check-in confirmed)</div></div>
+            <div class="row"><div class="time">Sunset</div><div class="what">Dinner at <b>Agua, One &amp; Only Palmilla</b> — outdoor seating</div></div>
+          </div>
+          <figure class="ph dphoto noimg"><img src="agua.webp" alt="Agua at One &amp; Only Palmilla" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Agua</span><span class="s">One &amp; Only Palmilla · sunset</span></span></figure>
+        </div></div></div>
+      </div>
+
+      <div class="dcard">
+        <div class="dhead">
+          <div class="num"><div class="d">10</div><div class="m">Fri</div></div>
+          <div class="ttl"><div class="dn">Friday — Slow &amp; Local</div><div class="tease">Chef breakfast &amp; lunch in, Flora Farms, then Acre</div></div>
+          <span class="tag2 t-chef">Chef</span>
+          <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="dbody"><div class="dinner"><div class="dgrid">
+          <div class="tl">
+            <div class="row"><div class="time">Morning</div><div class="what"><b>Breakfast</b> at the villa — Mexican Cook chef</div></div>
+            <div class="row"><div class="time">Midday</div><div class="what"><b>Lunch</b> at the villa — chef</div></div>
+            <div class="row"><div class="time">Afternoon</div><div class="what">Shop <b>Flora Farms</b> — farm boutiques &amp; grounds, just up the road from Acre</div></div>
+            <div class="row"><div class="time">Evening</div><div class="what">Dinner at <b>Acre</b> — treehouse tables in the foothills</div></div>
+          </div>
+          <figure class="ph dphoto noimg"><img src="acre.jpg" alt="Acre Baja" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Acre</span><span class="s">San José foothills · dinner</span></span></figure>
+        </div></div></div>
+      </div>
+
+      <div class="dcard">
+        <div class="dhead">
+          <div class="num"><div class="d">11</div><div class="m">Sat</div></div>
+          <div class="ttl"><div class="dn">Saturday — Fishing Day</div><div class="tease">Dawn charter on the Vida Loca, chef dinner at the house</div></div>
+          <span class="tag2 t-fish">Charter</span>
+          <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="dbody"><div class="dinner"><div class="dgrid">
+          <div class="tl">
+            <div class="row"><div class="time">6:30–7:00 AM</div><div class="what">Check in with Kiko at the <b>Fuel Dock</b>, Puerto los Cabos Marina (La Playita)</div></div>
+            <div class="row"><div class="time">~6:30 AM</div><div class="what">Aboard the 42′ <b>Vida Loca</b> — full day on the water, back ~1:30–2:00 PM</div></div>
+            <div class="row"><div class="time">Evening</div><div class="what"><b>Chef dinner at the villa</b> — maybe the day's catch</div></div>
+          </div>
+          <figure class="ph dphoto noimg"><img src="vidaloca.avif" alt="Vida Loca sportfishing yacht" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Vida Loca</span><span class="s">42′ sportfisher · full day</span></span></figure>
+        </div></div></div>
+      </div>
+
+      <div class="dcard">
+        <div class="dhead">
+          <div class="num"><div class="d">12</div><div class="m">Sun</div></div>
+          <div class="ttl"><div class="dn">Sunday — Open</div><div class="tease">Chef breakfast, then the day is ours</div></div>
+          <span class="tag2 t-tbd">Open</span>
+          <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="dbody"><div class="dinner"><div class="dgrid">
+          <div class="tl">
+            <div class="row"><div class="time">Morning</div><div class="what"><b>Breakfast</b> at the villa — chef</div></div>
+            <div class="row"><div class="time">Day</div><div class="what">Wide open — pool day, beach club, or a boat tour to the Arch (TBD)</div></div>
+            <div class="row"><div class="time">Evening</div><div class="what">Dinner — still to be decided</div></div>
+          </div>
+          <figure class="ph dphoto noimg"><img src="villa-07.jpeg" alt="Palmilla beach" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Palmilla</span><span class="s">beach &amp; bay · free day</span></span></figure>
+        </div></div></div>
+      </div>
+
+      <div class="dcard">
+        <div class="dhead">
+          <div class="num"><div class="d">13</div><div class="m">Mon</div></div>
+          <div class="ttl"><div class="dn">Monday — Departure</div><div class="tease">Chef breakfast, then wheels up</div></div>
+          <span class="tag2 t-arr">Departure</span>
+          <svg class="chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="dbody"><div class="dinner"><div class="dgrid">
+          <div class="tl">
+            <div class="row"><div class="time">Morning</div><div class="what"><b>Breakfast</b> at the villa — chef</div></div>
+            <div class="row"><div class="time">~8:00 AM</div><div class="what">Depart villa for SJD (AA 1304 group)</div></div>
+            <div class="row"><div class="time">10:39 AM</div><div class="what">AA 1304 → DFW (6) · Shea on UA 2103 at 11:30 AM</div></div>
+            <div class="row"><div class="time">11:00 AM</div><div class="what">Villa check-out</div></div>
+          </div>
+          <figure class="ph dphoto noimg"><img src="villa-07.jpeg" alt="Villa Las Brisas" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">One last morning</span><span class="s">Villa Las Brisas</span></span></figure>
+        </div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPOTS -->
+<section id="spots" class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Stays &amp; Spots</div>
+      <h2 class="h-sec">Where we're staying<br>&amp; where we're eating.</h2>
+      <p class="intro">A gallery of the trip's home base and the tables worth dressing up for.</p>
+    </div>
+    <div class="gal reveal">
+      <figure class="ph big noimg"><img src="villa-02.jpeg" alt="Villa Las Brisas" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Villa Las Brisas</span><span class="s">5-bedroom · Caleta Palmilla</span></span></figure>
+      <figure class="ph noimg"><img src="agua.webp" alt="Agua" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Agua</span><span class="s">One &amp; Only Palmilla</span></span></figure>
+      <figure class="ph noimg"><img src="acre.jpg" alt="Acre" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Acre</span><span class="s">Treehouse dining</span></span></figure>
+      <figure class="ph wide noimg"><img src="marina.webp" alt="Puerto los Cabos Marina" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Puerto los Cabos Marina</span><span class="s">La Playita · the fishing dock</span></span></figure>
+      <figure class="ph noimg"><img src="vidaloca.avif" alt="Vida Loca" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">Vida Loca</span><span class="s">Our boat for the day</span></span></figure>
+    </div>
+
+    <div class="spotcard reveal">
+      <div class="spot">
+        <div class="nm">Villa Las Brisas</div>
+        <div class="meta">STAY · PALMILLA CALETA #48</div>
+        <p>Our gated five-bedroom base on Caleta Palmilla, booked through Sun Cabo Vacations. Pool, ocean air, and a private chef for breakfasts and a couple of dinners.</p>
+        <a href="https://www.suncabo.com" target="_blank" rel="noopener">Sun Cabo Vacations →</a>
+      </div>
+      <div class="spot">
+        <div class="nm">Agua · One &amp; Only Palmilla</div>
+        <div class="meta">DINE · THURSDAY · SUNSET</div>
+        <p>Mediterranean-Mexican at the One &amp; Only, right on the water. Outdoor table booked for our first night as the sun goes down.</p>
+        <a href="https://www.oneandonlyresorts.com/palmilla" target="_blank" rel="noopener">One &amp; Only Palmilla →</a>
+      </div>
+      <div class="spot">
+        <div class="nm">Acre</div>
+        <div class="meta">DINE · FRIDAY · FOOTHILLS</div>
+        <p>Treehouse tables, gardens, and a mezcal bar in the San José foothills. One of the most-loved tables on the cape — it books up.</p>
+        <a href="https://www.acrebaja.com" target="_blank" rel="noopener">Acre Baja →</a>
+      </div>
+      <div class="spot">
+        <div class="nm">Vida Loca · Fiesta Sportfishing</div>
+        <div class="meta">DO · SATURDAY · ALL DAY</div>
+        <p>A 42′ Riviera sportfisher out of Puerto los Cabos. Marlin, dorado, tuna — full day, already paid in full, meet Kiko at the fuel dock.</p>
+        <a href="https://www.fiestasportfishing.com" target="_blank" rel="noopener">Fiesta Sportfishing →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FISHING -->
+<section id="fishing">
+  <div class="container">
+    <div class="reveal"><div class="eyebrow">Saturday's Main Event</div><h2 class="h-sec">The Vida Loca.</h2></div>
+    <div class="fish-wrap reveal">
+      <div>
+        <p class="intro" style="margin-bottom:6px;">A full day chasing marlin, dorado, tuna and wahoo aboard a 42′ Riviera yacht. Booked under Mitchell and paid in full — just show up ready.</p>
+        <div class="specs">
+          <div class="spec"><div class="k">Meet</div><div class="v">Kiko Castillo · Fuel Dock, Puerto los Cabos Marina (next to El Ganzo)</div></div>
+          <div class="spec"><div class="k">Timing</div><div class="v">Check-in 6:30–7:00 AM · back ~1:30–2:00 PM</div></div>
+          <div class="spec inc"><div class="k">Included</div><div class="v">Boat, crew, fuel, tackle &amp; lures, ice, tax, dock help</div></div>
+          <div class="spec exc"><div class="k">Bring</div><div class="v">Food &amp; drinks, licenses, gratuity (cash), ziplocs, sunscreen, meds</div></div>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:14px;">Fiesta Sportfishing · 001-480-813-0011 · 1-888-757-2226</p>
+      </div>
+      <figure class="ph fish-photo noimg"><img src="vidaloca.avif" alt="Vida Loca" onload="imgOk(this)" onerror="imgFail(this)"><span class="ghost"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='3' y='5' width='18' height='14' rx='2'/><circle cx='8.5' cy='10' r='1.5'/><path d='M21 16l-5-5L5 19'/></svg></span><span class="pin">Add photo</span><span class="label"><span class="t">42′ Vida Loca</span><span class="s">Riviera sportfisher</span></span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<section id="crew" style="background:linear-gradient(180deg,#f1ece0,#fbf7ef);">
+  <div class="container">
+    <div class="reveal"><div class="eyebrow">The Crew</div><h2 class="h-sec">Seven of us.</h2>
+      <p class="intro">Mitchell &amp; Kimmie, John &amp; Anna, and Brynn &amp; Paul make up the group they call &ldquo;the band&rdquo; — plus Shea. And three of them — Kimmie, Anna &amp; Brynn — are toasting their 40th on this trip.</p>
+    </div>
+    <div class="crew reveal">
+      <div class="person host">
+        <div class="av"><img alt="Mitchell" data-base="mitchell" src="mitchell.jpg" onload="this.classList.add('on')" onerror="tryNext(this)"><span>ME</span></div>
+        <div class="nm">Mitchell Ellis</div><div class="aka">aka "Taude"</div><div class="role">Host · Pilot · Man of Mystery</div>
+        <div class="bio">Helicopter pilot, race-car driver and master of a dozen trades — no one's quite sure what he actually does, and that's how he likes it.</div>
+      </div>
+      <div class="person">
+        <span class="bday">40th</span>
+        <div class="av"><img alt="Kimmie" data-base="kimmie" src="kimmie.jpg" onload="this.classList.add('on')" onerror="tryNext(this)"><span>KE</span></div>
+        <div class="nm">Kimmie Ellis</div><div class="role">La Palmilla · Life of the Party</div>
+        <div class="bio">Social-media extraordinaire, life of the party and Marlboro poster girl.</div>
+      </div>
+      <div class="person">
+        <div class="av"><img alt="John" data-base="john" src="john.jpg" onload="this.classList.add('on')" onerror="tryNext(this)"><span>JP</span></div>
+        <div class="nm">John Pastusek</div><div class="aka">aka "Maude"</div><div class="role">Manufacturing Owner · Visionary</div>
+        <div class="bio">Developer of the Shepherd Bible — the fastest-growing Bible online — and owner of a manufacturing company.</div>
+      </div>
+      <div class="person">
+        <span class="bday">40th</span>
+        <div class="av"><img alt="Anna" data-base="anna" src="anna.jpg" onload="this.classList.add('on')" onerror="tryNext(this)"><span>AP</span></div>
+        <div class="nm">Anna Pastusek</div><div class="role">Host · Athlete · Model</div>
+        <div class="bio">Tennis ace, gracious host and the face of Bubble Lifestyle.</div>
+      </div>
+      <div class="person">
+        <span class="bday">40th</span>
+        <div class="av"><img alt="Brynn" data-base="brynn" src="brynn.jpg" onload="this.classList.add('on')" onerror="tryNext(this)"><span>BS</span></div>
+        <div class="nm">Brynn Scott</div><div class="role">Designer · Creator</div>
+        <div class="bio">Interior designer, supermom of two, rising star on the feed — and keeper of an endless beef-jerky supply.</div>
+      </div>
+      <div class="person">
+        <div class="av"><img alt="Paul" data-base="paul" src="paul.jpg" onload="this.classList.add('on')" onerror="tryNext(this)"><span>PS</span></div>
+        <div class="nm">Paul Scott</div><div class="aka">aka "Curly"</div><div class="role">Builder · Gearhead</div>
+        <div class="bio">Defense contractor and master fixer who can build anything with an engine — and yes, the smolder is real.</div>
+      </div>
+      <div class="person">
+        <div class="av"><img alt="Shea" data-base="shea" src="shea.jpg" style="object-position:50% 0;transform:scale(1.9);transform-origin:67% 0;" onload="this.classList.add('on')" onerror="tryNext(this)"><span>SW</span></div>
+        <div class="nm">Shea Williams</div><div class="role">CMO · Athlete</div>
+        <div class="bio">La Palmilla CMO and CrossFit competitor — and hands-down the strongest of the crew.</div>
+      </div>
+      <div class="person" style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--coral),var(--gold));color:#fff;border:0;">
+        <div class="nm" style="color:#fff;font-family:var(--serif);font-size:20px;">Cheers to 40</div>
+        <div class="bio" style="color:#fff;opacity:.95;margin-top:4px;">Kimmie · Anna · Brynn</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan" class="alt">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">The Plan</div>
+      <h2 class="h-sec">Shopping, meals &amp; contacts.</h2>
+    </div>
+    <div class="tabs reveal">
+      <button class="active" data-tab="shop">Shopping List</button>
+      <button data-tab="meals">Meals &amp; Dining</button>
+      <button data-tab="info">Contacts &amp; To-Do</button>
+    </div>
+
+    <div class="pane show" id="shop" style="background:#fbf7ef;border-radius:18px;padding:26px 28px;color:var(--ink);">
+      <p style="margin-top:0;color:var(--muted);font-size:14.5px;">Thursday grocery run for 7. Tap water isn't drinkable — plan plenty of bottled water. The villa has the basics, the boat includes ice, and a cooler bag is coming along, so the real must-buys are <b>coffee, gallon ziplocs for the fish, and sunscreen</b>, plus drinks &amp; food. No sweets. <span class="gf">GF</span> = gluten-free · <span class="bt">Boat</span> = extra for Saturday.</p>
+      <div class="boatbox">
+        <h4>Saturday boat pack — for 7</h4>
+        <div class="shopwrap">
+          <div class="cat"><ul>
+            <li>Bottled water — 24+ for the boat</li>
+            <li>Electrolytes (Gatorade / Suero)</li>
+            <li>Beer &amp; sodas, as desired</li>
+            <li>Sandwiches / wraps, made morning-of <span class="gf">GF bread</span></li>
+          </ul></div>
+          <div class="cat"><ul>
+            <li>Deli meat, cheese, condiments</li>
+            <li>Chips, pretzels, trail mix, jerky</li>
+            <li>Granola / protein bars <span class="gf">GF</span></li>
+            <li>Fruit — bananas, apples, grapes</li>
+          </ul></div>
+          <div class="cat"><ul>
+            <li>Gallon ziplocs (for the fish)</li>
+            <li>Reef-safe sunscreen, hats, lip balm</li>
+            <li>Motion-sickness meds + ginger ale</li>
+            <li>Napkins / wipes / trash bag (from villa)</li>
+          </ul></div>
+        </div>
+      </div>
+      <div class="shopwrap">
+        <div class="cat"><h5>Water &amp; Hydration</h5><ul>
+          <li>Bottled water — cases <span class="bt">Boat</span></li>
+          <li>Large jugs for the villa</li>
+          <li>Sparkling / mineral water</li>
+          <li>Electrolytes <span class="bt">Boat</span></li>
+          <li>Coconut water</li>
+        </ul></div>
+        <div class="cat"><h5>Drinks</h5><ul>
+          <li>Tea / hot chocolate</li>
+          <li>Orange juice</li>
+          <li>Sodas, ginger ale, tonic</li>
+          <li>Beer — Pacifico / Modelo <span class="bt">Boat</span></li>
+          <li>Wine, tequila &amp; mezcal, mixers, limes</li>
+        </ul></div>
+        <div class="cat"><h5>Food &amp; Just-Grab</h5><ul>
+          <li>Chips + salsa / guac, nuts, popcorn</li>
+          <li>Crackers &amp; cheese <span class="gf">GF</span></li>
+          <li>Bread, eggs, yogurt, fruit <span class="gf">GF bread</span></li>
+          <li>Coffee, filters &amp; creamer</li>
+          <li>Reef-safe sunscreen + aloe</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <div class="pane" id="meals" style="background:#fbf7ef;border-radius:18px;padding:26px 28px;color:var(--ink);">
+      <div class="shopwrap" style="grid-template-columns:1fr 1fr;">
+        <div class="cat"><h5>In-villa chef · Mexican Cook (fixed-price)</h5>
+          <p style="font-size:14px;margin:6px 0;">Fri breakfast &amp; lunch · Sat dinner · Sun breakfast · Mon breakfast.<br><span style="color:var(--muted);font-size:13px;">Menus to be finalized with the concierge.</span></p>
+        </div>
+        <div class="cat"><h5>Dining out</h5>
+          <p style="font-size:14px;margin:6px 0;">Thu — Agua @ One &amp; Only Palmilla (sunset, outdoor)<br>Fri — Acre<br>Sun dinner — TBD</p>
+        </div>
+      </div>
+      <div class="note-strip"><b>Heads-up:</b> one guest is gluten-free. The group is self-provisioning (Thursday grocery run) — no pre-stocking. Saturday breakfast &amp; lunch are packed for the boat.</div>
+    </div>
+
+    <div class="pane" id="info" style="background:#fbf7ef;border-radius:18px;padding:26px 28px;color:var(--ink);">
+      <div class="contacts">
+        <div class="contact"><div class="who">Sun Cabo Vacations</div><div class="det">1-800-710-2226 · +1 310-598-3837 · reservations@suncabo.com</div></div>
+        <div class="contact"><div class="who">Host — Kimmie Ellis</div><div class="det">(817) 908-8210 · callmemrsellis@icloud.com</div></div>
+        <div class="contact"><div class="who">Fiesta Sportfishing</div><div class="det">001-480-813-0011 · Fleet mgr: Kiko Castillo</div></div>
+        <div class="contact"><div class="who">Rosa Negra (if Sunday)</div><div class="det">+52 624 980 0737</div></div>
+      </div>
+      <div class="note-strip"><b>Still to decide:</b> airport transfers &amp; pick-up grouping · Sunday plans &amp; dinner · home-chef menus · whether to add a tequila tasting another night · guest ages for the pre-arrival form.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">See you on the bay.</div>
+  <div class="sm">CABO 2026 · VILLA LAS BRISAS · PALMILLA · JULY 9–13</div>
+</footer>
+
+<script>
+  // nav scroll state
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+  // mobile menu
+  const burger=document.getElementById('burger'), links=document.getElementById('links');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+  // optional hero background if marina.webp exists
+  (function(){const im=new Image();im.onload=()=>{const b=document.getElementById('heroBg');b.style.backgroundImage="url('marina.webp')";b.style.opacity=.5;};im.src="marina.webp";})();
+  // countdown to Jul 9, 2026
+  const target=new Date('2026-07-09T11:40:00-07:00').getTime();
+  function tick(){
+    const now=Date.now(), d=target-now;
+    const set=(id,v)=>document.getElementById(id).textContent=v<10?'0'+v:v;
+    if(d<=0){document.getElementById('count').innerHTML='<div class="u" style="min-width:auto;padding:14px 24px"><div class="n">¡Estamos aquí!</div></div>';return;}
+    set('cd',Math.floor(d/86400000));
+    set('ch',Math.floor(d/3600000)%24);
+    set('cm',Math.floor(d/60000)%60);
+    set('cs',Math.floor(d/1000)%60);
+  }
+  tick(); setInterval(tick,1000);
+  // accordion
+  document.querySelectorAll('.dhead').forEach(h=>{
+    h.addEventListener('click',()=>{
+      const card=h.parentElement, body=h.nextElementSibling, open=card.classList.contains('open');
+      document.querySelectorAll('.dcard.open').forEach(c=>{c.classList.remove('open');c.querySelector('.dbody').style.maxHeight=null;});
+      if(!open){card.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+    });
+  });
+  // tabs
+  document.querySelectorAll('.tabs button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.pane').forEach(p=>p.classList.remove('show'));
+      b.classList.add('active'); document.getElementById(b.dataset.tab).classList.add('show');
+    });
+  });
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
